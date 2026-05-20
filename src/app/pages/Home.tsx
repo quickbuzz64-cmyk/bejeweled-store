@@ -335,7 +335,7 @@ function ProductCardItem({ product, onWishlist, onAddToCart, isWishlisted }: Pro
       }}
     >
       <div style={{ position: 'relative', aspectRatio: '1/1', overflow: 'hidden', background: '#F3EEF8' }}>
-        <Link to={`/product/${product.id}`}>
+        <Link to={`/product/${product.slug || product.id}`}>
           <img
             src={product.image || PRODUCT_FALLBACK}
             alt={product.name}
@@ -358,7 +358,7 @@ function ProductCardItem({ product, onWishlist, onAddToCart, isWishlisted }: Pro
         {product.category && (
           <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '0.7rem', letterSpacing: '0.1em', textTransform: 'uppercase' as const, color: '#7A2891', marginBottom: '4px', marginTop: 0 }}>{product.category}</p>
         )}
-        <Link to={`/product/${product.id}`} style={{ textDecoration: 'none' }}>
+        <Link to={`/product/${product.slug || product.id}`} style={{ textDecoration: 'none' }}>
           <h3 style={{ fontFamily: 'Playfair Display, serif', fontSize: '1rem', fontWeight: 500, color: '#1A0A24', lineHeight: 1.3, marginBottom: '6px', marginTop: 0, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as const }}>{product.name}</h3>
         </Link>
         <p style={{ fontFamily: 'Inter, sans-serif', fontSize: '1.05rem', fontWeight: 700, color: '#5B1E6E', marginBottom: '12px', marginTop: 0 }}>{product.formattedPrice}</p>

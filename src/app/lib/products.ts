@@ -198,6 +198,21 @@ export async function getProductById(productId: string) {
   return mapProductRow(data);
 }
 
+export async function getProductBySlug(slug: string) {
+  const supabase = getSupabaseClient();
+  const { data, error } = await supabase
+    .from('products')
+    .select(PRODUCT_SELECT)
+    .eq('slug', slug)
+    .single();
+
+  if (error) {
+    throw error;
+  }
+
+  return mapProductRow(data);
+}
+
 export async function uploadProductImages(files: File[]) {
   const supabase = getSupabaseClient();
 

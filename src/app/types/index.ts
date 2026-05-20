@@ -103,6 +103,7 @@ export type ProductCard = {
   category: string | null;
   stock: number;
   isFeatured: boolean;
+  slug: string;
 };
 
 export type ProductReview = {

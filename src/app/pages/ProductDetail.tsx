@@ -45,9 +45,9 @@ function formatReviewDate(date: string) {
 }
 
 export default function ProductDetail() {
-  const { productId } = useParams();
+  const { slug } = useParams();
   const navigate = useNavigate();
-  const { data: product, error, loading } = useProduct(productId);
+  const { data: product, error, loading } = useProduct(slug);
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [openAccordion, setOpenAccordion] = useState<string | null>('description');
@@ -183,8 +183,8 @@ export default function ProductDetail() {
         <title>{seoTitle}</title>
         <meta name="description" content={seoDescription} />
         {seoKeywords && <meta name="keywords" content={seoKeywords} />}
-        <link rel="canonical" href={`https://bejeweled.store/product/${productId}`} />
-        <meta property="og:url" content={`https://bejeweled.store/product/${productId}`} />
+        <link rel="canonical" href={`https://bejeweled.store/product/${product.slug || slug}`} />
+        <meta property="og:url" content={`https://bejeweled.store/product/${product.slug || slug}`} />
         <meta property="og:title" content={seoOgTitle ?? seoTitle} />
         <meta property="og:description" content={seoOgDescription ?? seoDescription} />
         {seoImage && <meta property="og:image" content={seoImage} />}

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import {
   getFeaturedProducts,
   getProductById,
+  getProductBySlug,
   getProducts,
   subscribeToProducts,
   type ProductCard,
@@ -85,7 +86,9 @@ export function useProducts(options?: { featuredOnly?: boolean; limit?: number }
   };
 }
 
-export function useProduct(productId?: string) {
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function useProduct(slugOrId?: string) {
   const [state, setState] = useState<ProductHookState<ProductDetailData | null>>({
     data: null,
     error: null,
@@ -93,13 +96,16 @@ export function useProduct(productId?: string) {
   });
 
   const loadProduct = async () => {
-    if (!productId) {
+    if (!slugOrId) {
       setState({ data: null, error: 'Product not found.', loading: false });
       return;
     }
 
     try {
-      const data = await getProductById(productId);
+      // Support both UUID-based legacy links (cart/wishlist) and clean slug URLs
+      const data = UUID_RE.test(slugOrId)
+        ? await getProductById(slugOrId)
+        : await getProductBySlug(slugOrId);
       setState({ data, error: null, loading: false });
     } catch (error) {
       const message = error instanceof Error ? error.message : 'Unable to load this product right now.';

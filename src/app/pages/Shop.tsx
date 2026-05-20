@@ -172,7 +172,7 @@ function ShopProductCard({ product, isWishlisted, outOfStock, onWishlist, onAddT
     >
       {/* Image */}
       <div style={{ position: 'relative', aspectRatio: '1/1', overflow: 'hidden', background: '#F3EEF8' }}>
-        <Link to={`/product/${product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
+        <Link to={`/product/${product.slug || product.id}`} style={{ display: 'block', width: '100%', height: '100%' }}>
           <img
             src={product.image || FALLBACK_IMG}
             alt={product.name}
@@ -203,7 +203,7 @@ function ShopProductCard({ product, isWishlisted, outOfStock, onWishlist, onAddT
         {product.category && (
           <p style={{ fontSize: '0.65rem', letterSpacing: '0.15em', textTransform: 'uppercase', color: '#7A2891', marginBottom: '5px', marginTop: 0, fontWeight: 600 }}>{product.category}</p>
         )}
-        <Link to={`/product/${product.id}`} style={{ textDecoration: 'none' }}>
+        <Link to={`/product/${product.slug || product.id}`} style={{ textDecoration: 'none' }}>
           <h2 style={{ fontFamily: 'Playfair Display, serif', fontSize: '0.975rem', fontWeight: 500, color: '#1A0A24', lineHeight: 1.35, marginBottom: '8px', marginTop: 0, overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' as const }}>{product.name}</h2>
         </Link>
         <p style={{ fontSize: '1rem', fontWeight: 700, color: '#3B0D4A', marginBottom: '14px', marginTop: 0 }}>{product.formattedPrice}</p>
