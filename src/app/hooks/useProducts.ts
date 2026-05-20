@@ -114,7 +114,7 @@ export function useProduct(slugOrId?: string) {
   };
 
   useEffect(() => {
-    if (!productId) {
+    if (!slugOrId) {
       setState({ data: null, error: 'Product not found.', loading: false });
       return;
     }
@@ -123,7 +123,9 @@ export function useProduct(slugOrId?: string) {
 
     const runLoadProduct = async () => {
       try {
-        const data = await getProductById(productId);
+        const data = UUID_RE.test(slugOrId)
+          ? await getProductById(slugOrId)
+          : await getProductBySlug(slugOrId);
 
         if (!isMounted) {
           return;
@@ -158,7 +160,7 @@ export function useProduct(slugOrId?: string) {
         unsubscribeFromProducts(channel);
       }
     };
-  }, [productId]);
+  }, [slugOrId]);
 
   return {
     ...state,
